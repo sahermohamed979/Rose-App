@@ -1,7 +1,7 @@
 <img width="1536" height="1024" alt="rose" src="https://github.com/user-attachments/assets/994e7c1f-977a-4512-8316-003580844294" />
-# 🌹 Rose App — Enterprise E-Commerce Platform
+# 🌹 Rose App — Bilingual Flowers & Gifts Storefront
 
-> **Production-grade, highly performant, and bi-directionally internationalized luxury e-commerce architecture built with Next.js 16 (App Router), React 19, and TypeScript.**
+> **A bilingual Arabic/English storefront for flowers and gifts, built as a team project with Next.js 16 (App Router), React 19 and TypeScript.**
 
 [![Next.js](<https://img.shields.io/badge/Next.js-16%20(App%20Router)-black?style=for-the-badge&logo=next.js>)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)](https://react.dev/)
