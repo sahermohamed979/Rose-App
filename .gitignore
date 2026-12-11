@@ -47,3 +47,7 @@ next-env.d.ts
 .antigravity
 .agent
 .AGENTS.md
+# cloudflare workers
+.open-next/
+.wrangler/
+.dev.vars

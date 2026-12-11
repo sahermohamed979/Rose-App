@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ||
-      'https://rose-app-gilt.vercel.app'
+      'https://rose-app.egsaher979.workers.dev'
   ),
   title: {
     default: 'Rose | Luxury Flowers & Gifts',

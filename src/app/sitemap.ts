@@ -4,7 +4,7 @@ import { routing } from '@/i18n/routing';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (
     process.env.NEXT_PUBLIC_APP_URL ||
-    'https://rose-app-gilt.vercel.app'
+    'https://rose-app.egsaher979.workers.dev'
   ).replace(/\/+$/, '');
   const currentDate = new Date().toISOString();
 

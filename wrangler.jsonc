@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rose-app",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "rose-app"
+    }
+  ],
+  "vars": {
+    "NEXT_API_URL": "https://rose-app.elevate-bootcamp.cloud/api",
+    "NEXT_PUBLIC_API_URL": "https://rose-app.elevate-bootcamp.cloud/api",
+    "NEXT_PUBLIC_APP_URL": "https://rose-app.egsaher979.workers.dev",
+    "NEXTAUTH_URL": "https://rose-app.egsaher979.workers.dev",
+    "NEXT_VAPID_PUBLIC_KEY": "BAHHGEhdAWW8v0vfFMWvLalxOVM1-c5lM53tSj-e6V9JkD6ywHIhCVpBbuqL"
+  },
+  "observability": { "enabled": true }
+}

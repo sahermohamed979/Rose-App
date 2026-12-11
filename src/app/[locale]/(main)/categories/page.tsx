@@ -106,7 +106,7 @@ async function CategoriesContent({
 
   const baseUrl = (
     process.env.NEXT_PUBLIC_APP_URL ||
-    'https://rose-app-gilt.vercel.app'
+    'https://rose-app.egsaher979.workers.dev'
   ).replace(/\/+$/, '');
 
   // SEO Structured Data
