@@ -149,6 +149,21 @@ export default async function LocaleLayout({
       )}
     >
       <body className="min-h-full flex flex-col ">
+        {/*
+          The OpenNext bundler compiles the server with esbuild `keepNames`,
+          which injects a `__name()` helper into functions that get serialised
+          into inline scripts (next-themes' theme bootstrap is one). The helper
+          does not exist in the browser, so the inline script throws
+          `ReferenceError: __name is not defined` and the theme is never
+          applied before hydration. Defining it here, before any inline
+          script runs, restores the bootstrap.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.__name||(window.__name=function(f,n){try{Object.defineProperty(f,"name",{value:n,configurable:true})}catch(e){}return f});',
+          }}
+        />
         <Providers>
           {children}
           <Toaster position="bottom-right" />

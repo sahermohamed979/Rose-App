@@ -1,7 +1,8 @@
 import React from 'react';
 import { getSuggestedProducts } from '@/features/checkout/apis/suggested-products.service';
 import { getCart } from '@/features/cart/apis/cart-service';
-import OrderSummary from '@/shared/components/order-summary';
+import CartSummaryContainer from '@/features/cart/components/cart-summary-container';
+import { cartSubtotal } from '@/shared/lib/utils/price';
 import { SuggestedProductsSlider } from '@/features/checkout/components/suggested-products-slider';
 import { CheckoutProvider } from '@/features/checkout/context/checkout-context';
 
@@ -17,14 +18,12 @@ export default async function CheckoutLayout({
     getSuggestedProducts(8),
     getCart(),
   ]);
-  // calculate subtotal from cart items
+  // Server cart subtotal (signed-in customers). Guests get their cart from
+  // localStorage inside CartSummaryContainer, so the summary matches whichever
+  // cart the page is actually showing.
   const subtotal =
     cartResult.status && cartResult.payload?.cartItems
-      ? cartResult.payload.cartItems.reduce((sum, item) => {
-          const price = parseFloat(item.product?.price ?? '0') || 0;
-          const qty = item.quantity ?? 1;
-          return sum + price * qty;
-        }, 0)
+      ? cartSubtotal(cartResult.payload.cartItems)
       : 0;
 
   return (
@@ -41,7 +40,7 @@ export default async function CheckoutLayout({
           {/* Order Summary */}
           <div className="col-span-1 lg:col-span-4 w-full">
             <div className="lg:sticky lg:top-24">
-              <OrderSummary subtotal={subtotal} />
+              <CartSummaryContainer serverSubtotal={subtotal} />
             </div>
           </div>
         </div>

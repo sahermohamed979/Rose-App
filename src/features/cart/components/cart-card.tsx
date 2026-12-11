@@ -6,11 +6,12 @@ import ClearButtonId from './clear-button-id';
 import QuantityButton from './quantity-button';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { getEffectivePrice, roundPrice } from '@/shared/lib/utils/price';
 
 export default function CartCard({ cartItem }: { cartItem: ICart }) {
   const t = useTranslations();
-  const totalPrice =
-    Number(cartItem?.product?.price || 0) * (cartItem.quantity || 0);
+  const unitPrice = getEffectivePrice(cartItem?.product);
+  const totalPrice = roundPrice(unitPrice * (cartItem.quantity || 0));
   return (
     <div className="relative rounded-2xl border-b border-muted pb-4 mt-4 sm:mt-5">
       <div className="flex gap-3 sm:gap-4">

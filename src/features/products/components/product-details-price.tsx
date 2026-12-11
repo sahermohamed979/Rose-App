@@ -1,4 +1,5 @@
 import { formatCurrency } from '@/shared/lib/utils/formatter';
+import { getEffectivePrice } from '@/shared/lib/utils/price';
 
 interface Props {
   price: string;
@@ -13,8 +14,7 @@ export default function ProductDetailsPrice({
 }: Props) {
   const hasDiscount = Number(discountValue) > 0;
 
-  const discountPrice =
-    Number(price) - (Number(price) * Number(discountValue)) / 100;
+  const discountPrice = getEffectivePrice({ price, discountValue });
 
   return (
     <div className="flex items-center gap-3 mt-4 flex-wrap">

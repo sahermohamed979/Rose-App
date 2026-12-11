@@ -5,6 +5,7 @@ import { Badge } from '@/shared/components/ui/badge';
 import { Link } from '@/i18n/navigation';
 import AddToCart from '@/features/cart-wishlist/components/add-to-cart';
 import { IProduct } from '@/shared/lib/types/product-types';
+import { getEffectivePrice } from '@/shared/lib/utils/price';
 import WishlistButton from '@/features/cart-wishlist/components/wishlist-button';
 export default function ProductCard({
   product,
@@ -12,8 +13,8 @@ export default function ProductCard({
   product: IProduct;
 }) {
   const t = useTranslations('');
-  const discountPrice: number =
-    Number(product.price) * (1 - Number(product.discountValue) / 100);
+  const effectivePrice = getEffectivePrice(product);
+  const hasDiscount = Number(product.discountValue) > 0;
   const nowDate = new Date().getTime();
   const updatedAt = new Date(product.updatedAt).getTime();
   const isNew = nowDate - updatedAt < 1000 * 60 * 60 * 24 * 7;
@@ -88,20 +89,18 @@ export default function ProductCard({
           </div>
           {/* Price */}
           <p className="text-base font-medium  leading-none">
-            {product.discountValue ? (
+            {hasDiscount ? (
               <>
                 <span className="text-text-primary me-1">
-                  {product.discountType === 'PERCENT'
-                    ? `${discountPrice} ${t('currency')}`
-                    : `${product.discountValue}% off`}
+                  {`${effectivePrice} ${t('currency')}`}
                 </span>
                 <span className="text-text-muted line-through">
-                  {`${product.price} ${t('currency')}`}
+                  {`${Number(product.price)} ${t('currency')}`}
                 </span>
               </>
             ) : (
               <span className="text-text-primary">
-                {`${product.price} ${t('currency')}`}
+                {`${effectivePrice} ${t('currency')}`}
               </span>
             )}
           </p>
